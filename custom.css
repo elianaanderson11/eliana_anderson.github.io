@@ -3,9 +3,9 @@
 
 /* Background: navy-tinted instead of the stock photo */
 #wrapper > .bg {
-	background-image: url("../../images/overlay.png"),
+	background-image: url("overlay.png"),
 		linear-gradient(180deg, rgba(0,30,60,0.55), rgba(0,30,60,0.35) 35%, rgba(0,30,60,0.85) 75%, rgba(10,20,40,0.97)),
-		url("../../images/portfolio/founders-library.jpg") !important;
+		url("founders-library.jpg") !important;
 	background-size: auto, 100% 100%, cover !important;
 	background-position: center, center, center 20% !important;
 }
