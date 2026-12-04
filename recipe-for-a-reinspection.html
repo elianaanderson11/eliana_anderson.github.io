@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re-Inspection Scroll Story</title>
+<meta name="description" content="A scrolling data story about what happens when Chicago food establishments fail an inspection, 2018–2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&display=swap">
+<style>
+/* VOICE: a Pudding-style data story told live, in the style of Eliana's "The Writers Morrison Edited Again"
+   IDEA: one set of dinner plates that rearranges itself for every question
+   PICTURE: a kitchen ticket rail, with seven plates between a FAIL ticket and a PASS ticket
+   COLOUR AND TYPE: graph paper, ink, burgundy, highlighter yellow; Schibsted Grotesk and IBM Plex Mono
+   LAYOUT: cards beside a stage that stays put; every stop is one slide (arrow keys, clicker or scroll) */
+:root{color-scheme:light;--bg:#fff;--fg:#1f1d1d;--soft:#625e5d;--rule:#dcd7d4;--accent:#8a2233;--on:#fff;--single:#8f8986;--mark:#f3e46b;--plain:#efe9e1;--lo:#f7e3d8;--gmin:rgba(31,29,29,.05);--gmaj:rgba(31,29,29,.1);
+  --sans:"Schibsted Grotesk",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono",Menlo,Consolas,monospace;--ease:cubic-bezier(.45,0,.2,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141212;--fg:#ece8e6;--soft:#aaa3a0;--rule:#3a3433;--accent:#e98a99;--on:#1a1214;--single:#8b8480;--mark:#b5a33a;--plain:#3a3532;--lo:#3b2a2c;--gmin:rgba(236,232,230,.045);--gmaj:rgba(236,232,230,.09)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141212;--fg:#ece8e6;--soft:#aaa3a0;--rule:#3a3433;--accent:#e98a99;--on:#1a1214;--single:#8b8480;--mark:#b5a33a;--plain:#3a3532;--lo:#3b2a2c;--gmin:rgba(236,232,230,.045);--gmaj:rgba(236,232,230,.09)}
+html{font-size:clamp(16px,min(1.25vw,2.2vh),26px)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--gmaj) 1px,transparent 1px),linear-gradient(90deg,var(--gmaj) 1px,transparent 1px),linear-gradient(var(--gmin) 1px,transparent 1px),linear-gradient(90deg,var(--gmin) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px;color:var(--fg);font:400 1rem/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+p,h1,h2,h3,ol,ul{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.pad{padding-inline:max(5vw,16px)}
+.kick{font:500 .9rem/1.4 var(--mono);color:var(--soft)}
+mark.chip{background:var(--bg);color:inherit;font:600 .88em var(--mono);border:1.5px solid var(--accent);border-radius:4px;padding:0 .28em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* cut-out letters */
+.ransom{display:inline-flex;gap:.03em;line-height:1;white-space:nowrap}
+.ransom i{font-style:normal;display:inline-block;padding:.05em .1em .09em;box-shadow:0 1px 3px rgba(0,0,0,.22);transform:rotate(var(--r,0deg)) translateY(var(--y,0))}
+.p1{background:#fff;color:#1f1d1d;font-family:Georgia,serif}.p2{background:#f3e46b;color:#1f1d1d}.p3{background:#1f1d1d;color:#fff;font-family:var(--mono);font-weight:600}
+.p4{background:#8a2233;color:#fff;font-family:Georgia,serif}.p5{background:#e9e4dc;color:#1f1d1d;font-weight:500}.p6{background:#fff;color:#8a2233;font-family:var(--mono);font-weight:600}
+/* full-screen slides */
+.full{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:2.5rem 4.5rem;border-bottom:1px solid var(--fg)}
+.wrap{width:100%;max-width:70rem;margin:0 auto}
+.band{text-align:center}
+.rail{width:min(100%,62rem);margin:0 auto 1.6rem;display:block}
+.rail text{font-family:var(--mono);font-weight:600}
+.tk{transform-box:fill-box;transform-origin:50% 0;animation:swing 5s ease-in-out infinite alternate}.tk.b{animation-delay:-2.4s}
+@keyframes swing{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.day{animation:light 5.6s ease-in-out infinite;animation-delay:calc(var(--i)*.4s)}
+@keyframes light{0%,70%,100%{fill:var(--plain)}12%,45%{fill:var(--mark)}}
+.band h1{font:800 clamp(2.1rem,4.3vw,4.4rem)/1.12 var(--sans);letter-spacing:-.015em;margin-bottom:1.1rem}
+.vow{font:italic 700 1.55rem/1.3 var(--sans);color:var(--accent);margin-bottom:1rem}
+.by{font-size:1.1rem;color:var(--soft)}.by b{color:var(--fg)}
+.say{font:800 clamp(2.2rem,5vw,5.2rem)/1.06 var(--sans);letter-spacing:-.02em;text-wrap:balance;margin:.6rem 0 2.4rem}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.6rem}
+.box{background:var(--bg);border:1px solid var(--fg);padding:1.3rem 1.5rem}
+.box h3{font:700 1.45rem/1.2 var(--sans);margin-bottom:.4rem}.box p{font-size:1.3rem;line-height:1.4}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;margin:1.6rem 0}
+.tile b{display:block;font:800 clamp(2.2rem,3.7vw,4rem)/1.05 var(--sans);color:var(--accent);letter-spacing:-.02em;margin-bottom:.5rem}
+h2.t{font:800 clamp(1.9rem,3.3vw,3.2rem)/1.1 var(--sans);letter-spacing:-.01em;text-wrap:balance}
+.lead{font-size:1.35rem;line-height:1.4}
+.end{font:800 clamp(2.4rem,5.6vw,6rem)/1.08 var(--sans);letter-spacing:-.02em;margin-bottom:1.2rem}
+.end2{font:italic 700 clamp(1.4rem,2.3vw,2.2rem)/1.25 var(--sans);color:var(--accent);max-width:34em;margin-bottom:2rem}
+/* story */
+.story{position:relative;display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);border-bottom:1px solid var(--fg)}
+.graphic{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh;align-self:start}
+.steps{grid-column:1;grid-row:1;padding:0 1rem 0 max(2.2vw,16px);position:relative;z-index:2}
+.step{min-height:100vh;display:flex;align-items:center;padding-block:1.5rem 4.5rem}
+.card{width:100%;background:var(--bg);border:1px solid var(--rule);box-shadow:0 10px 30px rgba(31,29,29,.09);padding:1.6rem 1.7rem 1.1rem;opacity:.25;transition:opacity .4s}
+.step.on .card{opacity:1}
+.card h2{font:700 2rem/1.14 var(--sans);text-wrap:balance;margin:.3rem 0 .8rem}
+.card p,.card ol{font-size:1.28rem;line-height:1.46;text-wrap:pretty}.card p+p{margin-top:.65rem}.card ol{padding-left:1.4em}.card li+li{margin-top:.5rem}
+details{margin-top:1rem;border-top:1px solid var(--rule)}
+summary{cursor:pointer;font:500 .9rem var(--mono);color:var(--soft);padding:.8rem 0;min-height:44px}
+.more{border-left:3px solid var(--accent);padding:.1rem 0 .1rem .9rem;margin-bottom:.6rem}
+.card .more p{font:400 .95rem/1.5 var(--mono)}
+.stage{position:absolute;inset:0;overflow:hidden}
+.hdr{position:absolute;left:1.2rem;right:1.6rem;top:1.4rem;display:flex;justify-content:space-between;gap:1rem;z-index:3;pointer-events:none}
+.big{font:800 clamp(2.8rem,5.6vw,6.4rem)/1 var(--sans);letter-spacing:-.02em;color:var(--accent);white-space:nowrap}
+.big.long{font-size:clamp(2.2rem,4.1vw,4.8rem)}
+.bigl{font:400 1.02rem/1.35 var(--mono);color:var(--soft);margin-top:.4rem;max-width:36em}
+.tally{flex:none;align-self:flex-start;max-width:13.5em;font:400 .9rem/1.4 var(--mono);color:var(--soft);background:var(--bg);border:1.5px solid var(--accent);border-radius:6px;padding:.5rem .7rem}
+.tally b{display:block;color:var(--fg);font-weight:600}
+.plot,#ink{position:absolute;inset:0}#ink{width:100%;height:100%;transition:opacity .5s}
+.pl,.lb,.ln{position:absolute;left:0;top:0}
+.pl{width:40px;height:40px;border-radius:50%;border:2px solid var(--single);background:var(--plain);z-index:2;opacity:0;transition:transform 1s var(--ease),opacity .6s,background-color .5s,border-color .5s;transition-delay:var(--w,0s);will-change:transform;animation:bob 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.pl::after{content:"";position:absolute;inset:21%;border:1.5px solid currentColor;border-radius:50%;opacity:.45}
+.pl.pass{background:repeating-linear-gradient(45deg,var(--single) 0 2px,var(--bg) 2px 6px)}.pl.pass::after{background:var(--bg);opacity:1;border-color:var(--single)}
+.pl.cond{background:var(--mark);border-color:var(--fg)}.pl.fail{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.pl.dark{background:var(--fg);border-color:var(--fg);color:var(--bg)}.pl.gone{background:var(--bg);border-style:dashed}.pl.ink{background:var(--fg);border-color:var(--bg)}.pl.acc{background:var(--accent);border-color:var(--bg)}.pl.ink::after,.pl.acc::after{opacity:0}
+.pl.zip{background:color-mix(in oklab,var(--accent) var(--v),var(--lo));border-color:var(--fg)}.pl.zip::after{opacity:0}
+.still .pl{animation:none}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.lb{z-index:4;white-space:nowrap;font:500 1rem/1.2 var(--mono);color:var(--fg);pointer-events:none;transition:transform 1s var(--ease),opacity .5s}
+.lb.s{color:var(--soft);font-weight:400;font-size:.92rem}.lb.n{font:700 1.35rem/1.1 var(--sans)}.lb.a{color:var(--accent)}
+.lb.tag{background:var(--bg);border:1.5px solid var(--accent);border-radius:4px;padding:.15em .4em;font-weight:600;color:var(--accent)}
+.ln{z-index:1;background:var(--rule);transition:transform 1s var(--ease),width 1s var(--ease),opacity .5s}.ln.d{background:var(--fg)}
+#ink .city path{fill:color-mix(in oklab,var(--plain) 70%,var(--bg));stroke:var(--single);stroke-width:1}#ink .city path.hot{stroke:var(--accent);stroke-width:3}#ink .city{animation:mapin .9s ease both}@keyframes mapin{from{opacity:0}}
+#ink>path,#ink>line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tip{position:fixed;left:0;top:0;z-index:50;max-width:280px;pointer-events:none;background:var(--fg);color:var(--bg);font-size:.95rem;line-height:1.35;padding:.5rem .7rem;opacity:0}.tip.on{opacity:1}.tip b{display:block}
+/* slide controls */
+.nav{position:fixed;right:1rem;bottom:1rem;z-index:40;display:flex;align-items:center;background:var(--bg);border:1.5px solid var(--fg);border-radius:6px;font:500 .9rem var(--mono)}
+.nav button{width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:1.1rem}.nav button:hover{background:var(--mark);color:#1f1d1d}.nav span{padding:0 .4rem;min-width:5.2em;text-align:center}
+footer{padding-block:2.5rem 6rem}footer p{color:var(--soft);font-size:1rem;margin-top:.7rem;max-width:60rem;overflow-wrap:anywhere}footer b,footer a{color:var(--fg)}
+@media (max-width:860px){
+  .story{display:block}.graphic{height:54vh;min-height:360px;background:var(--bg);border-bottom:1px solid var(--fg);z-index:4}
+  .steps{padding:0 16px}.step{min-height:90vh;align-items:flex-end;padding-block:56vh 5rem}.card{opacity:1;padding:1.1rem}.card h2{font-size:1.4rem}.card p,.card ol{font-size:1.08rem}
+  .tally{display:none}.hdr{top:.7rem}.big,.big.long{font-size:2.1rem}.bigl{font-size:.8rem}.lb{font-size:.78rem}.lb.s{font-size:.72rem}.lb.n{font-size:1rem}
+  .two,.tiles{grid-template-columns:minmax(0,1fr)}.band h1 .ransom{font-size:.82em}
+}
+@media (prefers-reduced-motion:reduce){.pl,.lb,.ln,.card,#ink{transition:none!important}.pl,.tk,.day,#ink .city{animation:none!important}.ransom i{transform:none}}
+</style>
+</head>
+<body>
+<div class="tip" id="tip"></div>
+
+<header class="full band pad stop">
+  <svg class="rail" viewBox="0 0 1000 300" role="img" aria-label="A ticket marked Fail and a ticket marked Pass hang from a kitchen rail, with seven plates between them.">
+    <rect x="20" y="18" width="960" height="20" rx="4" fill="var(--fg)"/><rect x="20" y="18" width="960" height="6" rx="3" fill="var(--single)"/>
+    <g class="tk"><path d="M70 30h170v206l-14-10-14 10-14-10-14 10-14-10-15 10-14-10-14 10-14-10-14 10-14-10-13 10z" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/><g stroke="var(--rule)" stroke-width="5"><path d="M92 76h126M92 98h90M92 120h108"/></g><text x="155" y="184" text-anchor="middle" font-size="44" fill="var(--accent)" transform="rotate(-6 155 170)">FAIL</text></g>
+    <g class="tk b"><path d="M760 30h170v206l-14-10-14 10-14-10-14 10-14-10-15 10-14-10-14 10-14-10-14 10-14-10-13 10z" fill="var(--bg)" stroke="var(--fg)" stroke-width="2"/><g stroke="var(--rule)" stroke-width="5"><path d="M782 76h126M782 98h90M782 120h108"/></g><text x="845" y="184" text-anchor="middle" font-size="44" fill="var(--fg)" transform="rotate(5 845 170)">PASS</text></g>
+    <path d="M268 150H732" stroke="var(--single)" stroke-width="2" stroke-dasharray="3 9"/>
+    <g id="days"></g>
+  </svg>
+  <h1>Recipe for a <span class="ransom">Re-Inspection</span></h1>
+  <p class="vow">What happens when Chicago food establishments fail?</p>
+  <p class="by"><b>Eliana Anderson</b><br>MATH 014 – Introduction to Data Science · Fall 2026 · Howard University</p>
+</header>
+
+<section class="full pad stop"><div class="wrap">
+  <p class="kick">Why this matters</p>
+  <p class="say">Food safety should be ensured regardless of the format or setting.</p>
+  <div class="two">
+    <div class="box"><h3>Objective</h3><p>Find how long places take to recover from a failed inspection, which violations stand out and how fail rates change. “Recover” means passing a re-inspection.</p></div>
+    <div class="box"><h3>Who it could help</h3><p>Consumers, business owners, the Health Department, and state officials studying food safety policies.</p></div>
+  </div>
+</div></section>
+
+<main class="story">
+  <div class="graphic"><div class="stage" id="stage" role="img" aria-label="">
+    <svg id="ink" aria-hidden="true"></svg>
+    <div class="hdr"><div><div class="big" id="big"></div><div class="bigl" id="bigl"></div></div><div class="tally" id="tally"></div></div>
+    <div class="plot" id="plot"></div>
+  </div></div>
+  <div class="steps" id="steps"></div>
+</main>
+
+<section class="full pad stop"><div class="wrap">
+  <p class="kick">Key findings</p>
+  <h2 class="t">What the plates showed</h2>
+  <div class="tiles">
+    <div class="box tile"><b>7 days</b><h3>Time to pass</h3><p>Median for cases that ended with a passing re-inspection. It was 14 days when more than one was needed.</p></div>
+    <div class="box tile"><b>39.4 points</b><h3>Largest gap</h3><p>#38 had the largest gap, even though it was only the 7th most common. #55 was the most common.</p></div>
+    <div class="box tile"><b>−5.8 points</b><h3>2024 fail rate</h3><p>The overall rate fell from 25.1% in Q1 to 19.3% in Q4. Across all years, it went up and down.</p></div>
+  </div>
+  <p class="lead"><b>These are patterns, not causes.</b> The data can’t show why inspections failed or why rates changed.</p>
+</div></section>
+
+<section class="full pad stop"><div class="wrap">
+  <p class="kick">Takeaway</p>
+  <p class="end">Are all ZIP codes treated <span class="ransom">equally?</span></p>
+  <p class="end2">This data can’t answer that, but it raises a question worth studying.</p>
+  <div class="two">
+    <div class="box"><h3>What the City should do</h3><p>Look at how it enforces its policies, and which policies or programs could help businesses in areas that are struggling.</p></div>
+    <div class="box"><h3>Limits</h3><p>Inspections aren’t a random sample. Blank text doesn’t prove there were no violations, and mobile vendors might not be fully represented.</p></div>
+  </div>
+</div></section>
+
+<footer class="pad"><div class="wrap">
+  <h3>Sources and AI use</h3>
+  <p><b>Data:</b> City of Chicago, Chicago Department of Public Health. (2026). <i>Food Inspections</i> [Data set]. Chicago Data Portal. <a href="https://data.cityofchicago.org/Food-Inspections/Food-Inspections/4ijn-s7e5">data.cityofchicago.org/Food-Inspections/Food-Inspections/4ijn-s7e5</a>. Downloaded November 23, 2026, about 12:05 PM ET.</p>
+  <p><b>Map:</b> City of Chicago. (2025). <i>Boundaries - ZIP Codes</i> [Data set]. Chicago Data Portal. <a href="https://data.cityofchicago.org/d/unjd-c2ca">data.cityofchicago.org/d/unjd-c2ca</a>. Downloaded December 1, 2026. Boundaries are slightly simplified.</p>
+  <p><b>Definitions:</b> City of Chicago, Chicago Department of Public Health. (2011). <i>Food Inspections</i> [Dataset description]. It’s from before the July 1, 2018 procedure change, so some details may be outdated.</p>
+  <p><b>AI use:</b> Claude helped with the analysis, code and wording, and built this slideshow. Its look is based on Eliana Anderson’s “The Writers Morrison Edited Again.” See the notebook’s AI Use Statement for more about how AI was used in the analysis.</p>
+</div></footer>
+
+<nav class="nav" aria-label="Slides"><button id="prev" aria-label="Previous slide">←</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next slide">→</button><button id="fs" aria-label="Full screen">⛶</button></nav>
+
+<script>
+{
+"use strict";
+const D = {"outcomes":{"names":["Pass","Pass w/ Conditions","Fail"],"n":[63798,30623,27811],"plates":[64,30,28]},"time":{"names":["0–6 days","7 days","8–14 days","15–30 days","Over 30 days"],"n":[3607,8668,7838,1936,1232],"plates":[16,37,34,8,5]},"common":[[55,47.3],[47,25.0],[49,23.7],[51,21.7],[10,18.8],[56,17.9],[38,16.8]],"gap":{"38":[47.2,7.8],"55":[60.8,43.3]},"trend":{"All establishments":[["2018 Q3",21.7,3372],["2018 Q4",20.3,3174],["2019 Q1",21.8,3796],["2019 Q2",20.8,4395],["2019 Q3",25.8,3939],["2019 Q4",21.4,3975],["2020 Q1",23.7,3965],["2020 Q2",25.3,3116],["2020 Q3",21.3,2910],["2020 Q4",22.5,2605],["2021 Q1",21.4,2843],["2021 Q2",23.1,3864],["2021 Q3",24.7,3293],["2021 Q4",22.9,3128],["2022 Q1",24.1,3090],["2022 Q2",25.0,3756],["2022 Q3",25.7,3802],["2022 Q4",24.6,3623],["2023 Q1",24.8,3705],["2023 Q2",25.0,3903],["2023 Q3",26.8,3813],["2023 Q4",23.1,3980],["2024 Q1",25.1,3711],["2024 Q2",21.7,4180],["2024 Q3",21.3,4052],["2024 Q4",19.3,4035],["2025 Q1",21.4,4270],["2025 Q2",20.5,4236],["2025 Q3",22.2,3891],["2025 Q4",20.4,3647],["2026 Q1",20.7,3480],["2026 Q2",20.2,4061],["2026 Q3",23.0,3234],["2026 Q4",23.2,1388]],"Restaurant":[["2018 Q3",20.2,2446],["2018 Q4",19.4,1812],["2019 Q1",20.4,2535],["2019 Q2",20.6,3172],["2019 Q3",25.4,2792],["2019 Q4",20.8,2768],["2020 Q1",22.3,2723],["2020 Q2",23.3,1733],["2020 Q3",21.6,1853],["2020 Q4",22.4,1727],["2021 Q1",21.1,2040],["2021 Q2",23.4,2556],["2021 Q3",25.0,2252],["2021 Q4",22.8,2119],["2022 Q1",23.8,2081],["2022 Q2",25.4,2584],["2022 Q3",26.3,2679],["2022 Q4",23.8,2475],["2023 Q1",23.4,2484],["2023 Q2",24.3,2663],["2023 Q3",27.1,2568],["2023 Q4",22.9,2792],["2024 Q1",23.8,2560],["2024 Q2",21.8,2974],["2024 Q3",21.3,2779],["2024 Q4",19.4,2839],["2025 Q1",20.5,3082],["2025 Q2",20.7,3006],["2025 Q3",23.6,2691],["2025 Q4",20.2,2649],["2026 Q1",20.1,2483],["2026 Q2",20.0,2820],["2026 Q3",23.7,2249],["2026 Q4",24.1,931]],"Grocery Store":[["2018 Q3",29.7,391],["2018 Q4",27.5,356],["2019 Q1",26.6,308],["2019 Q2",23.2,436],["2019 Q3",29.0,410],["2019 Q4",24.9,393],["2020 Q1",25.9,370],["2020 Q2",29.6,1076],["2020 Q3",23.1,481],["2020 Q4",22.6,301],["2021 Q1",25.3,296],["2021 Q2",25.1,338],["2021 Q3",26.2,317],["2021 Q4",23.5,366],["2022 Q1",25.1,338],["2022 Q2",23.8,349],["2022 Q3",26.4,341],["2022 Q4",24.5,413],["2023 Q1",28.7,331],["2023 Q2",27.5,397],["2023 Q3",27.8,392],["2023 Q4",25.7,389],["2024 Q1",25.7,311],["2024 Q2",24.4,352],["2024 Q3",23.6,407],["2024 Q4",20.0,495],["2025 Q1",24.5,274],["2025 Q2",24.0,391],["2025 Q3",23.6,386],["2025 Q4",21.2,359],["2026 Q1",21.6,273],["2026 Q2",22.9,380],["2026 Q3",23.2,319],["2026 Q4",21.7,143]],"School":[["2018 Q3",23.6,55],["2018 Q4",20.5,263],["2019 Q1",23.0,623],["2019 Q2",13.2,167],["2019 Q3",32.3,127],["2019 Q4",26.4,197],["2020 Q1",32.1,461],["2020 Q2",10.8,74],["2020 Q3",15.3,236],["2020 Q4",23.9,142],["2021 Q1",19.0,216],["2021 Q2",21.2,420],["2021 Q3",24.0,258],["2021 Q4",30.2,202],["2022 Q1",24.8,314],["2022 Q2",26.4,367],["2022 Q3",31.4,290],["2022 Q4",36.8,193],["2023 Q1",30.9,463],["2023 Q2",30.8,276],["2023 Q3",25.2,341],["2023 Q4",20.8,130],["2024 Q1",34.3,470],["2024 Q2",24.4,213],["2024 Q3",18.7,332],["2024 Q4",16.0,125],["2025 Q1",25.8,466],["2025 Q2",24.3,185],["2025 Q3",19.6,331],["2025 Q4",28.1,121],["2026 Q1",22.4,339],["2026 Q2",22.0,268],["2026 Q3",23.4,286],["2026 Q4",17.2,64]],"Daycare / Children's Services":[["2018 Q3",17.9,223],["2018 Q4",13.8,455],["2019 Q1",23.8,143],["2019 Q2",20.9,235],["2019 Q3",22.9,275],["2019 Q4",17.7,355],["2020 Q1",15.9,189],["2020 Q2",15.5,71],["2020 Q3",20.7,169],["2020 Q4",21.9,269],["2021 Q1",15.4,156],["2021 Q2",22.9,279],["2021 Q3",19.5,220],["2021 Q4",15.9,232],["2022 Q1",23.2,164],["2022 Q2",24.9,193],["2022 Q3",16.3,246],["2022 Q4",21.5,256],["2023 Q1",26.5,257],["2023 Q2",22.5,227],["2023 Q3",24.8,234],["2023 Q4",21.1,369],["2024 Q1",22.7,198],["2024 Q2",18.7,273],["2024 Q3",19.7,239],["2024 Q4",17.7,305],["2025 Q1",16.4,207],["2025 Q2",15.3,275],["2025 Q3",12.8,211],["2025 Q4",17.9,301],["2026 Q1",18.9,190],["2026 Q2",13.7,248],["2026 Q3",15.9,170],["2026 Q4",19.9,146]],"Bakery":[["2018 Q3",34.8,66],["2018 Q4",27.3,44],["2019 Q1",28.6,35],["2019 Q2",27.6,76],["2019 Q3",27.6,58],["2019 Q4",25.5,55],["2020 Q1",34.5,55],["2020 Q2",30.0,50],["2020 Q3",20.5,39],["2020 Q4",33.3,51],["2021 Q1",29.8,47],["2021 Q2",30.5,59],["2021 Q3",13.5,37],["2021 Q4",27.0,37],["2022 Q1",22.2,45],["2022 Q2",21.4,42],["2022 Q3",19.4,36],["2022 Q4",27.1,59],["2023 Q1",20.0,35],["2023 Q2",32.1,56],["2023 Q3",26.7,60],["2023 Q4",28.6,49],["2024 Q1",26.5,34],["2024 Q2",20.8,48],["2024 Q3",23.7,59],["2024 Q4",23.6,89],["2025 Q1",18.0,50],["2025 Q2",28.6,63],["2025 Q3",22.4,49],["2025 Q4",17.6,74],["2026 Q1",30.8,52],["2026 Q2",14.0,43],["2026 Q3",24.2,33]]},"zips":[[60601,41.8859,-87.625,1893,16.5,2.22,16.5],[60602,41.8828,-87.6289,859,21.1,2.46,21.1],[60603,41.8806,-87.6279,1014,19.1,2.26,19.1],[60604,41.8782,-87.6282,616,17.7,2.21,17.7],[60605,41.8706,-87.6266,1910,24.5,2.27,24.4],[60606,41.8817,-87.636,1577,14.3,1.86,14.3],[60607,41.878,-87.6527,3646,20.3,1.89,20.3],[60608,41.851,-87.6666,3843,23.7,2.12,23.6],[60609,41.8116,-87.6594,2486,22.9,2.55,22.8],[60610,41.9035,-87.6341,2451,17.4,2.79,17.4],[60611,41.8943,-87.6224,3946,18.2,2.44,18.1],[60612,41.8789,-87.6878,2174,22.6,1.99,22.7],[60613,41.9532,-87.6614,2781,21.1,2.72,21.1],[60614,41.9242,-87.6504,4328,23.4,1.96,23.5],[60615,41.7998,-87.5961,1461,20.3,2.52,20.2],[60616,41.8481,-87.6305,3412,24.7,2.19,24.7],[60617,41.7252,-87.5591,2527,31.5,2.36,31.4],[60618,41.9484,-87.7011,3857,20.3,2.22,20.3],[60619,41.7485,-87.6092,2399,29.7,1.95,29.6],[60620,41.7435,-87.6524,2461,31.5,2.4,31.4],[60621,41.7743,-87.6406,1018,30.9,2.19,30.8],[60622,41.9024,-87.6774,3551,21.6,2.2,21.6],[60623,41.8477,-87.7155,2589,24.7,2.98,24.6],[60624,41.8762,-87.7207,1233,28.0,1.78,27.8],[60625,41.97,-87.7006,3490,27.2,2.72,27.2],[60626,42.0095,-87.6695,1781,23.9,2.56,24.1],[60628,41.6962,-87.6265,2162,28.4,2.41,28.3],[60629,41.7782,-87.7107,2465,23.9,2.53,23.8],[60630,41.9707,-87.753,1742,24.1,2.33,24.0],[60631,41.9971,-87.8134,927,17.8,3.07,17.9],[60632,41.8066,-87.7095,2987,24.5,2.86,24.4],[60633,41.6541,-87.5474,259,23.9,4.26,23.9],[60634,41.9457,-87.7864,2468,19.8,2.96,19.8],[60636,41.7758,-87.6707,1272,26.5,1.86,26.3],[60637,41.7842,-87.603,1414,21.4,2.17,21.4],[60638,41.7888,-87.7639,1825,14.6,3.3,14.6],[60639,41.9215,-87.7543,3296,29.0,2.11,28.9],[60640,41.972,-87.6622,3283,19.7,2.68,19.6],[60641,41.9484,-87.7438,2043,21.7,2.54,21.6],[60642,41.8995,-87.6577,1700,20.8,2.13,20.7],[60643,41.7027,-87.6677,1835,22.1,3.41,22.1],[60644,41.8803,-87.7577,1342,25.4,1.91,25.2],[60645,42.01,-87.692,817,22.6,2.49,22.6],[60646,41.9927,-87.7659,838,19.9,2.99,19.9],[60647,41.9204,-87.6991,4609,25.3,1.99,25.3],[60649,41.7616,-87.5733,1446,23.7,2.32,23.7],[60651,41.8998,-87.739,1607,27.2,1.56,27.1],[60652,41.7459,-87.7183,1087,18.8,2.74,18.8],[60653,41.815,-87.6114,1085,20.0,2.4,20.0],[60654,41.8917,-87.6329,2980,18.9,2.24,18.9],[60655,41.6968,-87.7039,619,19.2,3.82,19.2],[60656,41.9741,-87.8206,456,19.1,2.72,19.1],[60657,41.9397,-87.6537,3953,22.2,2.46,22.2],[60659,41.9937,-87.699,2271,24.6,2.12,24.5],[60660,41.9914,-87.6639,1836,24.8,2.57,24.9],[60661,41.8821,-87.643,1379,16.1,2.51,16.1],[60666,42.0079,-87.9068,1752,10.6,4.62,10.6],[60707,41.9201,-87.7975,704,26.6,2.7,26.6]],"city":[[60607,[[3526,8831,3528,8767,3663,8768,3664,8601,3533,8599,3531,8672,3513,8671,3336,8669,3329,8889,3524,8890,3526,8831]]],[60661,[[3592,8891,3600,8890,3604,8768,3548,8767,3528,8767,3524,8890,3592,8891]]],[60606,[[3630,8891,3642,8874,3660,8875,3663,8768,3607,8768,3604,8768,3600,8890,3630,8891]]],[60615,[[4190,8042,4200,8038,4196,8029,4195,8011,4201,7984,4218,7970,4239,7970,4247,7966,4246,7955,4239,7951,4108,7952,4105,7948,4081,7948,4077,7951,3926,7950,3911,7936,3889,7932,3853,7945,3743,7943,3741,8028,3739,8092,4078,8097,4128,8115,4131,8101,4148,8072,4190,8042]]],[60643,[[3367,7212,3568,7215,3583,6705,3388,6703,3386,6775,3332,6774,3327,6760,3316,6762,3320,6774,3286,6774,3193,6773,3175,7355,3274,7355,3319,7301,3367,7212],[3586,6578,3530,6576,3528,6632,3586,6632,3586,6578]]],[60621,[[3751,7655,3752,7582,3582,7581,3558,7577,3461,7576,3453,7887,3451,7938,3743,7943,3751,7655]]],[60629,[[3169,7579,3170,7574,3120,7569,3120,7573,2840,7574,2778,7569,2584,7565,2575,7861,2586,7883,2584,7919,2580,7930,2801,7933,3160,7939,3169,7579]]],[60619,[[4141,7515,4149,7223,3763,7217,3757,7438,3751,7655,4137,7662,4141,7515]]],[60642,[[3329,8889,3320,9179,3348,9184,3356,9176,3362,9157,3370,9155,3391,9161,3417,9144,3425,9125,3431,9108,3517,9109,3524,8890,3329,8889]]],[60660,[[3454,9982,3457,9960,3453,9959,3457,9941,3455,9934,3459,9930,3457,9884,3490,9857,3501,9854,3506,9864,3495,9838,3422,9837,3205,9832,3199,9979,3454,9982]]],[60604,[[3662,8792,3756,8796,3757,8808,3792,8809,3793,8783,3837,8784,3838,8771,3663,8768,3662,8792]]],[60633,[[3995,6743,4164,6736,4752,6736,4748,6445,4251,6447,4152,6447,4151,6556,4000,6732,3992,6743,3995,6743]]],[60624,[[2935,8949,2943,8664,2601,8660,2595,8806,2599,8806,2598,8876,2591,8877,2585,8951,2934,8956,2935,8949]]],[60644,[[2599,8819,2599,8806,2595,8806,2600,8660,2259,8655,2250,8919,2249,8947,2585,8951,2591,8877,2598,8876,2599,8819]]],[60603,[[3837,8821,3835,8814,3842,8814,3843,8806,3835,8806,3837,8784,3793,8783,3792,8809,3757,8808,3756,8796,3717,8795,3662,8794,3662,8819,3837,8821]]],[60827,[[4152,6447,3828,6446,3828,6503,3797,6509,3809,6536,3818,6568,3823,6591,3996,6592,4110,6604,4151,6556,4152,6447]]],[60666,[[1040,10058,1057,10057,1057,10027,1065,10027,1067,10039,1081,10040,1100,10032,1096,10023,1008,10019,976,10036,976,10040,959,10040,959,10036,969,10034,1005,10015,1026,10015,1025,10005,1106,9994,1155,9982,1155,9951,1196,9952,1231,9857,1241,9857,1241,9829,1263,9767,1241,9766,1240,9730,1192,9729,1192,9572,1071,9581,1071,9508,962,9506,877,9524,877,9514,853,9520,848,9568,800,9582,778,9584,778,9539,736,9549,736,9590,731,9591,679,9599,677,9648,652,9648,652,9668,619,9643,603,9643,601,9935,612,9935,618,9958,631,9983,657,10012,696,10041,696,10022,745,10023,746,10010,795,10011,795,10050,862,10051,862,10087,867,10087,870,10051,923,10052,923,10089,942,10090,976,10081,1040,10058],[601,9981,599,10008,649,10009,645,10005,629,9986,601,9981],[664,10051,656,10050,657,10020,661,10020,649,10009,648,10057,647,10082,664,10082,664,10051]]],[60625,[[3210,9615,2722,9609,2716,9828,2779,9829,3205,9832,3210,9615]]],[60641,[[2730,9318,2338,9313,2328,9605,2350,9605,2722,9609,2730,9318]]],[60659,[[3205,9832,2716,9828,2714,9901,2735,9902,2735,9919,2712,9908,2711,9947,2711,9972,3199,9979,3205,9832]]],[60613,[[3611,9501,3526,9473,3214,9469,3210,9615,3254,9615,3580,9619,3577,9612,3585,9602,3584,9594,3590,9594,3584,9593,3583,9584,3589,9552,3611,9501]]],[60632,[[3052,8301,3150,8303,3160,7939,2782,7932,2580,7930,2573,7945,2565,8188,2614,8205,2613,8331,2757,8333,2759,8256,2782,8262,2782,8297,3052,8301]]],[60609,[[3734,8309,3743,7943,3221,7935,3168,7934,3160,7939,3150,8303,3734,8309]]],[60626,[[3358,10213,3363,10204,3360,10202,3364,10194,3360,10191,3367,10184,3369,10169,3390,10120,3435,10074,3446,10067,3449,10069,3442,10063,3426,10063,3426,10056,3433,10043,3427,10042,3431,10026,3440,10012,3444,9996,3454,9983,3431,9982,3199,9979,3198,10052,3182,10088,3199,10089,3196,10194,3269,10194,3238,10219,3229,10230,3349,10229,3347,10226,3358,10213]]],[60610,[[3718,8967,3523,8964,3517,9109,3569,9110,3753,9112,3749,9099,3752,9075,3763,9040,3773,9033,3714,9032,3717,9024,3718,8967]]],[60654,[[3718,8967,3720,8875,3642,8874,3630,8891,3584,8891,3524,8890,3523,8964,3718,8967]]],[60651,[[2934,8956,2289,8948,2249,8947,2244,9093,2743,9099,2930,9101,2934,8956]]],[60623,[[3052,8301,2782,8297,2782,8262,2759,8256,2757,8333,2613,8331,2600,8660,2925,8664,3041,8665,3052,8301]]],[60611,[[3860,8935,3863,8931,3880,8933,3898,8962,3976,8964,3976,8933,3902,8931,3902,8922,4015,8923,4015,8915,3994,8914,3993,8911,3905,8910,3905,8894,3923,8894,3923,8887,3953,8887,3948,8885,3820,8883,3749,8889,3720,8875,3717,9024,3714,9032,3773,9033,3781,9020,3804,9014,3860,8935]]],[60630,[[2476,9832,2485,9821,2504,9830,2518,9826,2716,9828,2722,9609,2132,9602,2132,9610,2132,9684,2120,9684,2123,9829,2476,9832]]],[60640,[[3495,9838,3493,9809,3498,9797,3495,9795,3514,9778,3533,9775,3539,9778,3533,9774,3539,9729,3550,9708,3574,9684,3567,9683,3570,9681,3574,9683,3595,9669,3626,9660,3680,9651,3682,9667,3690,9684,3684,9688,3682,9681,3680,9685,3685,9689,3691,9686,3681,9658,3683,9640,3690,9632,3687,9625,3658,9614,3628,9594,3599,9597,3596,9592,3598,9597,3592,9600,3591,9606,3597,9609,3618,9603,3639,9612,3647,9623,3637,9629,3588,9623,3580,9619,3210,9615,3205,9832,3495,9838]]],[60657,[[3620,9482,3637,9458,3669,9426,3666,9421,3656,9432,3640,9431,3626,9458,3600,9464,3589,9476,3579,9479,3600,9459,3595,9448,3613,9429,3617,9413,3629,9398,3630,9403,3632,9398,3645,9397,3650,9401,3652,9407,3648,9409,3652,9407,3655,9419,3660,9416,3664,9394,3677,9372,3683,9352,3695,9333,3650,9333,3638,9329,3219,9323,3214,9469,3526,9473,3611,9501,3620,9482]]],[60656,[[1240,9730,1241,9739,1380,9739,1388,9760,1441,9810,1626,9811,1632,9795,1639,9797,1638,9811,1732,9810,1842,9816,1859,9819,1866,9827,2123,9829,2120,9689,1975,9688,1975,9683,1928,9683,1929,9745,1877,9744,1831,9743,1830,9707,1810,9706,1810,9732,1806,9732,1806,9742,1733,9740,1733,9731,1683,9731,1683,9739,1666,9739,1664,9754,1634,9753,1634,9748,1584,9747,1584,9738,1621,9738,1620,9713,1634,9714,1633,9702,1584,9701,1584,9720,1535,9719,1534,9664,1633,9666,1633,9594,1424,9592,1442,9624,1451,9664,1450,9687,1459,9712,1450,9723,1438,9726,1411,9714,1396,9719,1381,9733,1240,9730]]],[60649,[[4567,7521,4141,7515,4135,7806,4176,7804,4201,7796,4234,7806,4303,7813,4316,7816,4325,7846,4317,7815,4269,7803,4270,7798,4253,7791,4247,7779,4254,7762,4250,7758,4266,7754,4281,7759,4282,7767,4266,7783,4268,7792,4278,7792,4312,7764,4341,7731,4364,7720,4367,7704,4376,7691,4388,7685,4397,7684,4405,7692,4406,7668,4394,7658,4404,7647,4404,7642,4410,7638,4415,7640,4424,7628,4443,7616,4452,7618,4460,7608,4513,7587,4531,7588,4561,7601,4556,7606,4535,7607,4556,7607,4570,7596,4574,7587,4594,7573,4560,7552,4556,7541,4567,7521]]],[60646,[[2094,10004,2180,10045,2113,10120,2207,10120,2209,10154,2230,10154,2229,10120,2267,10120,2296,10062,2301,10064,2308,10049,2342,10033,2345,10037,2325,10047,2325,10083,2383,10083,2377,10017,2471,9973,2541,9973,2711,9972,2712,9908,2735,9919,2735,9902,2714,9901,2716,9828,2518,9826,2504,9830,2485,9821,2476,9832,2123,9829,2125,9969,2094,10004]]],[60634,[[2338,9313,1935,9308,1933,9380,1504,9373,1486,9387,1479,9398,1462,9458,1450,9480,1451,9495,1459,9514,1534,9516,1534,9557,1419,9554,1414,9562,1413,9576,1424,9592,1649,9594,1673,9594,1682,9557,1682,9522,1927,9528,1927,9539,2058,9601,2328,9605,2338,9313]]],[60637,[[4231,7951,4210,7942,4204,7920,4217,7899,4237,7886,4222,7883,4229,7882,4228,7865,4239,7837,4275,7819,4302,7813,4234,7806,4201,7796,4176,7804,4135,7806,4137,7662,3955,7658,3751,7655,3743,7943,3853,7945,3889,7932,3911,7936,3926,7950,4077,7951,4081,7948,4105,7948,4108,7952,4231,7951]]],[60628,[[4149,7216,4164,6736,3992,6743,4110,6604,3989,6592,3803,6591,3806,6601,3801,6611,3780,6624,3767,6624,3737,6617,3691,6579,3670,6575,3643,6573,3590,6578,3588,6581,3568,7215,4149,7223,4149,7216]]],[60617,[[4570,7519,4595,7519,4691,7480,4702,7415,4755,7415,4601,7410,4602,7405,4701,7406,4710,7338,4705,7324,4753,7312,4755,7219,4750,7215,4753,7213,4749,7214,4746,7209,4749,7208,4745,7207,4744,7194,4747,7185,4755,7180,4755,7174,4735,7173,4731,7169,4714,7159,4714,7149,4724,7132,4735,7124,4748,7133,4716,7108,4734,7098,4743,7104,4759,7093,4745,7099,4738,7095,4742,7092,4747,7095,4743,7091,4746,7088,4751,7092,4751,7087,4755,7085,4752,6736,4164,6736,4146,7251,4141,7515,4570,7519]]],[60653,[[3973,8312,4000,8279,4024,8262,4027,8227,4043,8204,4074,8183,4078,8166,4095,8146,4099,8136,4120,8120,4128,8115,4078,8097,3739,8092,3734,8310,3973,8312]]],[60620,[[3367,7212,3319,7301,3274,7355,3175,7355,3170,7574,3746,7582,3752,7582,3763,7217,3367,7212]]],[60638,[[2565,8188,2572,7950,2584,7922,2586,7883,2575,7862,2578,7748,1992,7737,1984,7980,2000,7985,2028,7994,2473,8002,2469,8133,2553,8160,2552,8220,2615,8221,2614,8205,2565,8188]]],[60652,[[3175,7355,2589,7345,2587,7487,2584,7565,2778,7569,2840,7574,3120,7573,3120,7569,3170,7574,3175,7355]]],[60636,[[3461,7576,3267,7577,3170,7574,3160,7939,3168,7934,3287,7936,3451,7938,3461,7576]]],[60602,[[3838,8822,3662,8819,3661,8845,3776,8844,3900,8845,3900,8841,3873,8841,3871,8833,3864,8828,3838,8822]]],[60601,[[3773,8888,3820,8883,3975,8884,3902,8880,3900,8845,3848,8844,3661,8845,3660,8875,3724,8875,3749,8889,3773,8888]]],[60645,[[3116,10195,3196,10194,3199,10089,3182,10088,3198,10052,3199,9979,3119,9978,2905,9974,2910,10191,3116,10195]]],[60647,[[3224,9178,3224,9105,2737,9099,2733,9219,2729,9226,2736,9227,2733,9233,2730,9318,2767,9318,3219,9323,3217,9292,3224,9178]]],[60639,[[2732,9226,2737,9099,2150,9091,2146,9230,2143,9310,2730,9318,2733,9233,2736,9227,2732,9226]]],[60618,[[3214,9469,3219,9323,2730,9318,2726,9461,2722,9609,3210,9615,3214,9469]]],[60616,[[3973,8314,3539,8308,3533,8599,3761,8603,3878,8603,3876,8600,3878,8586,3872,8582,3869,8570,3874,8560,3888,8549,3893,8531,3908,8510,3905,8481,3916,8461,3908,8442,3920,8423,3922,8410,3925,8406,3933,8406,3925,8405,3928,8397,3938,8386,3953,8390,3958,8398,3953,8389,3939,8386,3939,8373,3943,8361,3954,8350,3950,8344,3951,8338,3956,8332,3970,8327,3973,8314]]],[60608,[[3533,8599,3539,8308,3052,8301,3049,8412,3041,8665,3531,8672,3533,8599]]],[60614,[[3686,9330,3682,9324,3689,9326,3693,9319,3690,9301,3694,9280,3704,9267,3703,9261,3697,9257,3700,9237,3710,9227,3717,9231,3705,9224,3715,9210,3723,9214,3711,9207,3720,9195,3727,9197,3716,9193,3718,9188,3726,9180,3732,9183,3721,9176,3733,9164,3739,9168,3732,9163,3768,9138,3783,9135,3794,9138,3794,9134,3798,9146,3790,9148,3798,9147,3794,9133,3770,9126,3753,9112,3431,9108,3421,9138,3413,9147,3389,9162,3370,9155,3363,9156,3356,9176,3348,9184,3326,9179,3224,9178,3217,9292,3219,9323,3638,9329,3650,9333,3695,9333,3693,9325,3693,9331,3686,9330]]],[60605,[[3794,8771,3838,8771,3838,8689,3846,8683,3872,8683,3877,8676,3873,8668,3923,8669,3932,8672,3943,8667,3940,8648,3931,8652,3924,8643,3930,8624,3940,8620,3940,8601,3929,8600,3935,8534,3911,8532,3902,8536,3906,8570,3893,8602,3904,8634,3895,8659,3873,8658,3865,8630,3878,8606,3876,8604,3664,8601,3663,8768,3794,8771]]],[60631,[[1434,9844,1445,9879,1442,9891,1767,9845,1786,9969,1787,10114,1803,10114,1803,10119,1799,10119,1799,10156,1788,10155,1788,10186,1935,10190,1932,10008,1946,10009,1947,10015,1985,10015,1989,10015,1989,10009,2003,10009,2005,10000,2029,10000,2029,10009,2088,10010,2125,9969,2123,9829,1866,9827,1859,9819,1842,9816,1732,9810,1638,9811,1639,9797,1632,9795,1626,9811,1441,9810,1442,9822,1434,9844]]],[60655,[[3182,7137,3193,6773,3138,6772,3144,6791,3143,6845,3044,6843,3042,6881,3005,6879,3006,6861,2994,6861,2994,6843,2946,6842,2947,6806,2886,6804,2885,6841,2727,6839,2606,6836,2603,6909,2797,6913,2789,7132,2874,7133,2875,7115,2887,7115,2889,7061,2983,7062,2987,7062,2988,7071,3085,7072,3083,7136,3182,7137],[3040,6989,3042,6917,3079,6918,3079,6922,3083,6923,3090,6923,3088,6990,3040,6989]]],[60612,[[3230,8956,3232,8887,3329,8889,3336,8669,2980,8664,2943,8664,2934,8956,3229,8959,3230,8956]]],[60622,[[3329,8889,3232,8887,3229,8959,2934,8956,2930,9101,3031,9102,3224,9105,3224,9178,3320,9179,3329,8889]]],[60707,[[2143,9310,2150,9091,1943,9088,1941,9134,1935,9308,2143,9310],[1933,9380,1934,9345,1836,9343,1836,9355,1835,9379,1933,9380]]]]};
+const $ = id => document.getElementById(id), wob = i => { const x = Math.sin((i + 1) * 12.9898) * 43758.5453; return x - Math.floor(x); };
+const chip = s => `<mark class="chip">${s}</mark>`;
+const NAMES = {55:"Physical facilities",47:"Contact surfaces: design",49:"Contact surfaces: clean",51:"Plumbing",10:"Handwashing sinks",56:"Ventilation and lighting",38:"Insects, rodents, animals"};
+
+/* ---------- what each slide says ---------- */
+const THOUSAND = ["1 plate ≈ 1,000", "inspections, rounded"];
+const STEPS = [
+{k:"The dataset", big:"145,846", lab:"inspections downloaded, July 1, 2018 to November 20, 2026", u:THOUSAND, draw:raw,
+ h:"It starts with a full table.", p:[`This is Chicago’s Food Inspections data. ${chip("One row is one inspection")}, so a business can appear many times.`,"It has 17 columns, including results, violations, facility type, date and ZIP code. It shows follow-up visits across many types of places."],
+ m:["The full dataset had 318,725 inspections. It was downloaded November 23, 2026, about 12:05 PM ET, from the Chicago Data Portal.","Why start in July 2018? The City says a July 1, 2018 change to inspection procedures affects the data."],
+ a:"146 plates, each about 1,000 inspections."},
+{k:"Cleaning", big:"122,232", lab:"inspections left after cleaning; 23,614 removed", u:THOUSAND, draw:cleaned,
+ h:"Not every plate stays.", p:[`The biggest change: ${chip("23,462 visits")} without a Pass, Pass w/ Conditions or Fail result, such as Out of Business or No Entry. They don’t fit a fail rate.`,"Blank violation text counts as 0, but it doesn’t prove there were no violations: 721 failed inspections were blank too."],
+ m:["Removed in order: 123 outside Chicago, 25 likely duplicate visits, 23,462 without a pass or fail result, and 4 with a missing or invalid risk level.","Text dates became real dates, 308 facility labels (including missing) became 13, and new columns were added, such as violation counts."],
+ a:"122 plates stay and 24 are set aside."},
+{k:"Three questions", big:"22.8%", lab:"of inspections failed: 27,811 of 122,232", u:THOUSAND, draw:outcomes,
+ h:"What happens around a failure?", ol:["How long does it take to <b>recover</b> from a failed inspection?","Which violations are <b>most common</b>, and which have the <b>largest gap</b> between failed and passing inspections?","How has the <b>fail rate</b> changed over time?"],
+ m:["1 uses license, date, inspection type and result. 2 uses violations and result. 3 uses date, facility type and result.","Passing means Pass or Pass w/ Conditions. Plate counts are rounded to add up to 122."],
+ a:"Plates grouped by result: 64 Pass, 30 Pass with Conditions and 28 Fail."},
+{k:"Question 1", big:"7 days", lab:"median time from the first failure to a passing re-inspection", u:["1 plate = 1%","of 23,281 passing cases"], draw:timing,
+ h:"Recovery takes about a week.", p:[`That’s for cases that ended with a passing re-inspection. The mean is higher, at ${chip("13.3 days")}, because very long waits pull it up.`,"Neither number includes the 961 cases that didn’t end with a passing re-inspection."],
+ m:["The median was 7 days for cases that passed their first re-inspection, and 14 days for those that needed more than one.","Of 2,500 waits over 17 days, 320 (12.8%) had their first re-inspection within 7 days.","Of the 961 cases, 545 passed another type of visit first and 416 had no passing visit recorded. A pass isn’t official approval to reopen."],
+ a:"100 plates by days to pass: 16 for 0 to 6 days, 37 for exactly 7 days, 34 for 8 to 14 days, 8 for 15 to 30 days and 5 for over 30 days."},
+{k:"Question 2", big:"47.3%", lab:"of inspections cite #55, physical facilities", u:["1 plate = 1%","of all 122,232 inspections"], draw:common,
+ h:"#55 is the most common violation.", p:["It’s cited almost twice as often as #47, the next most common.",`#38 (insects, rodents and animals) is ${chip("only 7th")}, at 16.8%. Keep an eye on it.`],
+ m:["One inspection can cite several violations, so the rows overlap and don’t add up to 100%. Row lengths are rounded to whole plates.","Labels are shortened. Each one names a requirement, followed in the data by what the inspector found. Blank text counts as no citation."],
+ a:"Rows of plates for the seven most common violations, from number 55 at 47.3 percent to number 38 at 16.8 percent."},
+{k:"Question 2", big:"39.4 points", long:1, lab:"gap for #38: 47.2% of failed inspections vs. 7.8% of passing ones", u:["1 plate = 1%","of each group"], draw:P => grids(P, 38),
+ h:"#38 has the biggest gap.", p:[`Picture 100 failed inspections and 100 passing ones. About ${chip("47")} of the failed ones cite #38, compared with about ${chip("8")} of the passing ones.`,"This doesn’t show what caused an inspection to fail."],
+ m:["47.2% of failed inspections cited #38. That doesn’t mean 47.2% of inspections citing #38 failed.","Points means percentage points: 47.2 − 7.8 = 39.4. Passing includes Pass w/ Conditions."],
+ a:"Two grids of 100 plates. 47 failed plates and 8 passing plates cite number 38."},
+{k:"Question 2", big:"17.5 points", long:1, lab:"gap for #55: 60.8% of failed inspections vs. 43.3% of passing ones", u:["1 plate = 1%","of each group"], draw:P => grids(P, 55),
+ h:"#55 is common in both groups.", p:["It’s in even more failed inspections than #38, but its gap is smaller because it’s also common in passing ones.",`Business owners who only look at the ${chip("most common")} violations might miss others that show up much more often in failed inspections.`],
+ m:["A common violation isn’t necessarily strongly linked to failing. The number of violations also doesn’t show how serious each one was."],
+ a:"Two grids of 100 plates. 61 failed plates and 43 passing plates cite number 55."},
+{k:"Question 3", big:"25.1% → 19.3%", long:1, lab:"overall fail rate, 2024 Q1 to 2024 Q4", u:["1 plate = 1 quarter","hover for its fail rate"], draw:trend, still:1,
+ h:"The fail rate went up and down.", p:[`It was highest in ${chip("2023 Q3 (26.8%)")} and lowest in ${chip("2024 Q4 (19.3%)")}. Grocery stores were above the overall rate in 31 of 33 full quarters.`,"This chart can’t show why rates changed or whether outside factors, such as COVID, played a role."],
+ m:["The gray lines are the other four largest types. Points with fewer than 30 inspections are left out. 2026 Q4 is partial (through November 20).","Restaurants are about 69% of inspections, so the overall line mostly reflects them."],
+ a:"Line chart of quarterly fail rates from 2018 to 2026. The overall rate moves between 19.3 and 26.8 percent. Grocery stores are usually higher."},
+{k:"A question about fairness", big:"About 31.5%", long:1, lab:"fail rate in both 60617 and 60620, the highest on the map", u:["1 plate = 1 ZIP code","bigger = more inspections"], draw:map, still:1,
+ h:"Where do inspections fail?", p:["The four highest fail rates are on the South and Southeast Sides.",`I wanted to know if ${chip("over-inspection")} could explain the pattern.`],
+ m:["The plates show 58 ZIP codes with at least 200 inspections. 60827 is on the map, but doesn’t have a plate.","Each plate is at the average location of the inspections in its ZIP code. 57 of the 58 fall inside their own ZIP code. 60656 falls in a gap in the City’s map.","These results are about inspections, not the people who live in these neighborhoods."],
+ a:"Map of Chicago’s ZIP code boundaries with 58 plates, one for each ZIP code with at least 200 inspections. The four highest fail rates are 60617, 60620, 60621 and 60619, in the south and southeast."},
+{k:"A question about fairness", big:"r = −0.39", lab:"Canvass visits per license vs. fail rate, 58 ZIP codes", u:["1 plate = 1 ZIP code","same plates, new chart"], draw:scatter, still:1,
+ h:"More Canvass visits don’t seem to explain it.", p:[`ZIP codes with higher fail rates tended to have ${chip("fewer")} Canvass visits per license, not more.`,"This data can’t show why rates differ, or prove or rule out bias."],
+ m:["Canvass is the most common type of inspection. Looking at Canvass alone, 60620 still failed 35.7% of the time, compared with 23.7% for the median ZIP code.","This check leaves out missing or 0 licenses, so its rates differ slightly from the map. Some licenses may have been active longer than others, so visits per license is only a rough comparison.","r measures how closely two values move together, from −1 to 1. It doesn’t show that one causes the other."],
+ a:"Scatter plot of 58 ZIP codes. Fail rates tend to be lower where there are more Canvass visits per license."}
+];
+$("steps").innerHTML = STEPS.map(s => `<article class="step stop"><div class="card"><p class="kick">${s.k}</p><h2>${s.h}</h2>${s.ol ? `<ol>${s.ol.map(x => `<li>${x}</li>`).join("")}</ol>` : s.p.map(x => `<p>${x}</p>`).join("")}<details><summary>Open the recipe note</summary><div class="more">${s.m.map(x => `<p>${x}</p>`).join("")}</div></details></div></article>`).join("");
+
+/* ---------- cut-out letters and the title picture ---------- */
+document.querySelectorAll(".ransom").forEach((el, n) => {
+  const w = el.textContent; el.setAttribute("role", "img"); el.setAttribute("aria-label", w);
+  el.innerHTML = [...w].map((ch, i) => { const k = n * 17 + i; return `<i aria-hidden="true" class="p${1 + Math.floor(wob(k + 3) * 6)}" style="--r:${((wob(k + 11) - .5) * 11).toFixed(1)}deg;--y:${((wob(k + 19) - .5) * .1).toFixed(2)}em">${ch}</i>`; }).join("");
+});
+$("days").innerHTML = [...Array(7)].map((_, i) => { const x = 308 + i * 64; return `<circle class="day" style="--i:${i}" cx="${x}" cy="150" r="26" fill="var(--plain)" stroke="var(--fg)" stroke-width="2"/><circle cx="${x}" cy="150" r="15" fill="none" stroke="var(--single)" stroke-width="1.5"/>`; }).join("");
+
+/* ---------- the plates ---------- */
+const stage = $("stage"), plot = $("plot"), ink = $("ink"), tip = $("tip"), N = 200, R0 = 20;
+const plates = [...Array(N)].map((_, i) => {
+  const e = document.createElement("div"); e.className = "pl"; e.style.setProperty("--d", (-(i * .73) % 3.6).toFixed(2) + "s"); e.style.setProperty("--w", (wob(i) * .25).toFixed(2) + "s");
+  e.onpointerenter = () => { if (!e.tip) return; const [b, ...r] = e.tip; tip.textContent = ""; const t = document.createElement("b"); t.textContent = b; tip.append(t, r.join(" · ")); tip.classList.add("on"); };
+  e.onpointermove = v => { let x = v.clientX + 14; if (x + tip.offsetWidth > innerWidth - 8) x = v.clientX - tip.offsetWidth - 14; tip.style.transform = `translate(${x}px,${Math.min(v.clientY + 14, innerHeight - tip.offsetHeight - 8)}px)`; };
+  e.onpointerleave = () => tip.classList.remove("on");
+  plot.append(e); return e;
+});
+const pool = {}; let used = {}, seen = {};
+function M(i, x, y, r, cls, o = {}) {
+  const e = plates[i]; used[i] = 1; e.className = "pl " + cls; e.style.opacity = o.op ?? 1; e.tip = o.tip; e.style.pointerEvents = o.tip ? "auto" : "none";
+  if (o.v != null) e.style.setProperty("--v", o.v + "%");
+  e.style.transform = `translate(${(x - R0).toFixed(1)}px,${(y - R0).toFixed(1)}px) scale(${(r / R0).toFixed(3)})`;
+}
+function node(id, cls) { if (!pool[id]) { const e = document.createElement("div"); e.style.opacity = 0; plot.append(e); pool[id] = e; } seen[id] = 1; pool[id].className = cls; return pool[id]; }
+function T(id, x, y, s, cls = "", an = "middle") { const e = node("t" + id, "lb " + cls); e.textContent = s; e.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px) translate(${an === "end" ? "-100%" : an === "middle" ? "-50%" : "0"},-50%)`; e.style.opacity = 1; }
+function L(id, x, y, w, h, cls = "") { const e = node("l" + id, "ln " + cls); e.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`; e.style.width = w + "px"; e.style.height = h + "px"; e.style.opacity = 1; }
+function frame() {
+  const W = stage.clientWidth, H = stage.clientHeight, nar = W < 560, rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const top = stage.querySelector(".hdr").getBoundingClientRect().bottom - stage.getBoundingClientRect().top + rem * (nar ? .6 : 1.6);
+  return {W, H, nar, rem, x: rem * 1.2, y: top, w: W - rem * 2.8, h: H - top - rem * (nar ? .8 : 5)};
+}
+function grid(P, n, cols, h = P.h) { const rows = Math.ceil(n / cols), c = Math.min(P.w / cols, h / rows); return {c, r: c * .43, at: i => [P.x + (i % cols + .5) * c, P.y + (Math.floor(i / cols) + .5) * c]}; }
+function piles(P, groups) {          // groups: [count, class, name, value, labelClass]
+  const gw = P.w / groups.length, cols = groups.length > 3 ? 4 : 6, rows = Math.max(...groups.map(g => Math.ceil(g[0] / cols)));
+  const lab = P.rem * (P.nar ? 2.6 : 3.6), c = Math.min(gw * .9 / cols, (P.h - lab - P.rem * 2) / rows), base = P.y + P.h - lab; let k = 0;
+  groups.forEach((g, j) => {
+    const x0 = P.x + j * gw + (gw - cols * c) / 2, cx = P.x + (j + .5) * gw;
+    for (let i = 0; i < g[0]; i++) M(k++, x0 + (i % cols + .5) * c, base - (Math.floor(i / cols) + .5) * c, c * .43, g[1]);
+    T("pn" + j, cx, base + P.rem * 1.1, g[2], P.nar ? "s" : ""); T("pv" + j, cx, base + P.rem * (P.nar ? 2.1 : 2.6), g[3], "s");
+    if (g[4]) T("pt" + j, cx, base - Math.ceil(g[0] / cols) * c - P.rem * 1.1, g[4], "tag");
+  });
+  L("base", P.x, base + 2, P.w, 2, "d");
+}
+/* ---------- one drawing per slide ---------- */
+function raw(P) { const g = grid(P, 146, 16); for (let i = 0; i < 146; i++) M(i, ...g.at(i), g.r, ""); }
+function cleaned(P) {
+  const low = P.rem * (P.nar ? 4.6 : 7.4), g = grid(P, 122, 16, P.h - low); for (let i = 0; i < 122; i++) M(i, ...g.at(i), g.r, "");
+  const c = Math.min(P.w / 24, P.rem * 2.2), y = P.y + P.h - c / 2; for (let i = 0; i < 24; i++) M(122 + i, P.x + (i + .5) * c, y, c * .4, "gone");
+  T("rm", P.x, y - c * .5 - P.rem * 1.1, "Set aside: about 24 plates", "", "start");
+}
+function outcomes(P) { const o = D.outcomes, cls = ["pass", "cond", "fail"]; piles(P, o.names.map((n, i) => [o.plates[i], cls[i], P.nar && i === 1 ? "Conditions" : n, o.n[i].toLocaleString("en-US")])); }
+function timing(P) { const t = D.time; piles(P, t.names.map((n, i) => [t.plates[i], i === 1 ? "dark" : "", P.nar ? n.replace(" days", "d").replace("Over ", ">") : n, t.n[i].toLocaleString("en-US") + (P.nar ? "" : " cases"), i === 1 ? "Median" : ""])); }
+function common(P) {
+  const lw = P.nar ? P.rem * 3 : P.rem * 18.2, per = 24, rowH = P.h / 7, c = Math.min((P.w - lw - P.rem * 4) / per, rowH * .42); let k = 0;
+  D.common.forEach(([code, v], j) => {
+    const n = Math.round(v), y = P.y + rowH * (j + .5), hot = code === 38 || code === 55 ? "dark" : "";
+    T("cn" + j, P.x + lw - P.rem * .7, y, P.nar ? "#" + code : `#${code} ${NAMES[code]}`, hot ? "" : "s", "end");
+    for (let i = 0; i < n; i++) M(k++, P.x + lw + (Math.floor(i / 2) + .5) * c, y + (i % 2 ? .5 : -.5) * c, c * .43, hot);
+    T("cv" + j, P.x + lw + Math.ceil(n / 2) * c + P.rem * .5, y, v.toFixed(1) + "%", hot ? "n" : "", "start");
+  });
+}
+function grids(P, code) {
+  const [f, p] = D.gap[code], gap = P.rem * 2.4, lab = P.rem * 3.4, c = Math.min((P.w - gap) / 20, (P.h - lab) / 10), x0 = P.x + (P.w - 20 * c - gap) / 2, y0 = P.y + lab;
+  [[f, "fail", "failed", 0], [p, "dark", "passing", 1]].forEach(([v, cls, name, s]) => {
+    const gx = x0 + s * (10 * c + gap), n = Math.round(v);
+    T("gh" + s, gx, P.y + P.rem * .9, `${P.nar ? "" : "100 "}${name}${P.nar ? "" : " inspections"}`, "n", "start"); T("gs" + s, gx, P.y + P.rem * 2.4, `${v.toFixed(1)}% cite #${code}`, "", "start");
+    for (let i = 0; i < 100; i++) M(s * 100 + i, gx + (i % 10 + .5) * c, y0 + (Math.floor(i / 10) + .5) * c, c * .42, i < n ? cls : "pass", {op: i < n ? 1 : .4});
+  });
+}
+const S = (tag, a) => `<${tag} ${Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(" ")}/>`;
+function trend(P) {
+  const all = D.trend["All establishments"], idx = {}; all.forEach((d, i) => idx[d[0]] = i);
+  const l = P.rem * 3.4, rt = P.nar ? P.rem * 1 : P.rem * 10.5, w = P.w - l - rt, h = P.h - P.rem * 2.4, X = i => P.x + l + i / 33 * w, Y = v => P.y + (40 - v) / 30 * h;
+  for (let v = 10; v <= 40; v += 10) { L("ty" + v, P.x + l, Y(v), w, 1); T("tl" + v, P.x + l - P.rem * .6, Y(v), v + "%", "s", "end"); }
+  for (let y = 2019; y <= 2026; y += P.nar ? 2 : 1) T("tx" + y, X(idx[y + " Q1"]), P.y + h + P.rem * 1.2, P.nar ? "’" + (y % 100) : y, "s");
+  const dash = {"Restaurant": "", "School": "8 6", "Daycare / Children's Services": "2 7", "Bakery": "14 5 2 5"}, ends = []; let k = 0, out = "";
+  Object.entries(D.trend).forEach(([name, s]) => {
+    const main = name === "All establishments" ? "ink" : name === "Grocery Store" ? "acc" : "", d = s.map((p, i) => (i ? "L" : "M") + X(idx[p[0]]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
+    out += S("path", {d, stroke: main === "ink" ? "var(--fg)" : main ? "var(--accent)" : "var(--single)", "stroke-width": main ? 4 : 1.8, "stroke-dasharray": dash[name] || "none", opacity: main ? 1 : .6});
+    if (main) s.forEach(p => M(k++, X(idx[p[0]]), Y(p[1]), P.nar ? 3.5 : P.rem * .33, main, {tip: [name, p[0] + (p[0] === "2026 Q4" ? " (partial)" : ""), p[1].toFixed(1) + "% failed", p[2].toLocaleString("en-US") + " inspections"]}));
+    ends.push({name: {"All establishments": "All places", "Grocery Store": "Grocery stores", "Restaurant": "Restaurants", "School": "Schools", "Bakery": "Bakeries"}[name] || "Daycares", y: Y(s[s.length - 1][1]), main});
+  });
+  if (!P.nar) { ends.sort((a, b) => a.y - b.y); const gap = P.rem * 1.5, mid = ends.reduce((t, e) => t + e.y, 0) / ends.length; ends.forEach((e, i) => { const ly = mid + (i - (ends.length - 1) / 2) * gap; out += S("line", {x1: X(33) + 8, y1: e.y, x2: X(33) + P.rem * 1.3, y2: ly, stroke: "var(--single)", "stroke-width": 1}); T("te" + e.name, X(33) + P.rem * 1.6, ly, e.name, e.main === "acc" ? "a" : e.main ? "" : "s", "start"); }); }
+  out += S("line", {x1: X(33), y1: P.y, x2: X(33), y2: P.y + h, stroke: "var(--soft)", "stroke-dasharray": "2 6", "stroke-width": 1.5});
+  if (!P.nar) T("part", X(33), P.y + h + P.rem * 1.2, "Q4, partial", "s", "start");
+  [["2023 Q3", "Highest: 26.8%", 39], ["2024 Q4", "Lowest: 19.3%", 10.7]].forEach(([q, s, v]) => { const i = idx[q]; out += S("line", {x1: X(i), y1: Y(v), x2: X(i), y2: Y(all[i][1]) + (v > 20 ? -10 : 10), stroke: "var(--fg)", "stroke-width": 1.5}); T("hl" + q, X(i), Y(v), s, "tag"); });
+  ink.innerHTML = out;
+}
+const shade = f => Math.round(Math.max(0, Math.min(1, (f - 10) / 22)) * 100);
+const zipTip = z => ["ZIP code " + z[0], z[4].toFixed(1) + "% failed", z[3].toLocaleString("en-US") + " inspections"];
+function key(P, x, y) { const w = P.rem * 1.5; T("k1", x - P.rem * .4, y, "10%", "s", "end"); let o = ""; for (let i = 0; i < 6; i++) o += `<rect x="${x + i * w}" y="${y - P.rem * .45}" width="${w}" height="${P.rem * .9}" style="fill:color-mix(in oklab,var(--accent) ${i * 20}%,var(--lo))"/>`; T("k2", x + 6 * w + P.rem * .4, y, "32% failed", "s", "start"); return o; }
+function map(P) {                 // plates on the City's ZIP code boundaries; both use the same scale
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  D.city.forEach(([, rings]) => rings.forEach(r => { for (let i = 0; i < r.length; i += 2) { x0 = Math.min(x0, r[i]); x1 = Math.max(x1, r[i]); y0 = Math.min(y0, r[i + 1]); y1 = Math.max(y1, r[i + 1]); } }));
+  x0 = x0 / 1e4 - 88; x1 = x1 / 1e4 - 88; y0 = y0 / 1e4 + 41; y1 = y1 / 1e4 + 41;
+  const tight = P.nar || P.w < P.rem * 41, cs = Math.cos(41.85 * Math.PI / 180), h = P.h, side = P.rem * (tight ? 7.5 : 9);
+  const s = Math.min((P.w - side) / ((x1 - x0) * cs), h / (y1 - y0)), ox = P.x + (P.w - (x1 - x0) * cs * s) / 2, X = v => ox + (v - x0) * cs * s, Y = v => P.y + (h - (y1 - y0) * s) / 2 + (y1 - v) * s, by = {};
+  const top = [60621, 60620, 60619, 60617];
+  const shape = ([z, rings]) => `<path class="${top.includes(z) ? "hot" : ""}" fill-rule="evenodd" d="${rings.map(r => { let d = ""; for (let i = 0; i < r.length; i += 2) d += (i ? "L" : "M") + X(r[i] / 1e4 - 88).toFixed(1) + " " + Y(r[i + 1] / 1e4 + 41).toFixed(1); return d + "Z"; }).join("")}"/>`;
+  let o = `<g class="city">${[...D.city].sort((a, b) => top.includes(a[0]) - top.includes(b[0])).map(shape).join("")}</g>`;   // outlined ZIP codes go on top
+  D.zips.forEach((z, i) => { by[z[0]] = z; M(i, X(z[2]), Y(z[1]), Math.sqrt(z[3]) * s * .00016 + P.rem * .1, "zip", {v: shade(z[4]), tip: zipTip(z)}); });
+  [[60621, -1, 41.757], [60620, -1, 41.715], [60619, 1, 41.785], [60617, 1, 41.745]].forEach(([id, d, la]) => {
+    const z = by[id], tx = X(d < 0 ? -87.768 : -87.512), ty = Y(la);
+    o += S("line", {x1: X(z[2]), y1: Y(z[1]), x2: tx, y2: ty, stroke: "var(--fg)", "stroke-width": 1.5}); T("z" + id, tx, ty, tight ? id : `${id}: ${z[4].toFixed(1)}%`, "tag", d < 0 ? "end" : "start");
+  });
+  if (!P.nar) {
+    T("lake", X(-87.59), Y(41.94), "Lake Michigan", "s", "start"); T("loop", X(-87.597), Y(41.88), "← Downtown", "s", "start");
+    T("ohare", X(-87.872), Y(41.936), tight ? "60666" : `60666 (O’Hare): ${by[60666][4].toFixed(1)}%`, "s", "end");
+    o += key(P, P.x + P.rem * 2.6, P.y + P.h + P.rem * 2.6);
+  }
+  ink.innerHTML = o;
+}
+function scatter(P) {
+  const l = P.rem * 4.6, w = P.w - l - P.rem * 1.5, h = P.h - P.rem * 3.4, X = v => P.x + l + (v - 1.4) / 3.4 * w, Y = v => P.y + (34 - v) / 25 * h, by = {};
+  for (let v = 10; v <= 30; v += 10) { L("sy" + v, P.x + l, Y(v), w, 1); T("sl" + v, P.x + l - P.rem * .6, Y(v), v + "%", "s", "end"); }
+  for (let v = 2; v <= 4; v++) T("sx" + v, X(v), P.y + h + P.rem * 1.1, v, "s");
+  T("sxt", P.x + l + w / 2, P.y + h + P.rem * 2.7, "Canvass visits per license →", ""); T("syt", P.x, P.y + P.rem * (P.nar ? .5 : -.4), "↑ Fail rate", "", "start");
+  D.zips.forEach((z, i) => { by[z[0]] = z; M(i, X(z[5]), Y(z[6]), P.nar ? 6 : P.rem * .62, "zip", {v: shade(z[6]), tip: ["ZIP code " + z[0], z[6].toFixed(1) + "% failed", z[5].toFixed(2) + " Canvass visits per license"]}); });
+  T("s1", X(by[60620][5]) + P.rem * 1.1, Y(by[60620][6]), "60620 and 60617", "tag", "start"); T("s2", X(by[60666][5]) - P.rem * 1.1, Y(by[60666][6]), "60666", "tag", "end");
+  ink.innerHTML = "";
+}
+/* ---------- show a slide ---------- */
+const steps = [...document.querySelectorAll(".step")], stops = [...document.querySelectorAll(".stop")]; let cur = -1;
+function show(i, force) {
+  if (i === cur && !force) return; cur = i; const s = STEPS[i]; steps.forEach((e, j) => e.classList.toggle("on", j === i));
+  $("big").textContent = s.big; $("big").classList.toggle("long", !!s.long); $("bigl").textContent = s.lab; stage.setAttribute("aria-label", s.a); tip.classList.remove("on");
+  const t = $("tally"); t.textContent = ""; const b = document.createElement("b"); b.textContent = s.u[0]; t.append(b, s.u[1]);
+  plot.classList.toggle("still", !!s.still); ink.innerHTML = ""; used = {}; seen = {}; s.draw(frame());
+  plates.forEach((e, j) => { if (!used[j]) { e.style.opacity = 0; e.style.pointerEvents = "none"; } });
+  Object.keys(pool).forEach(id => { if (!seen[id]) pool[id].style.opacity = 0; });
+}
+const topOf = e => e.getBoundingClientRect().top + scrollY;
+const near = (list, at) => list.reduce((b, e, i) => Math.abs(topOf(e) - at) < Math.abs(topOf(list[b]) - at) ? i : b, 0);
+let goal = null, timer, tick = false;
+const label = () => { $("count").textContent = `${(goal ?? near(stops, scrollY)) + 1} of ${stops.length}`; };
+function onScroll() { tick = false; show(near(steps, scrollY)); label(); }
+addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, {passive: true});
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+function go(to) {
+  goal = Math.max(0, Math.min(stops.length - 1, to)); scrollTo({top: topOf(stops[goal]), behavior: calm.matches ? "auto" : "smooth"}); label();
+  clearTimeout(timer); timer = setTimeout(() => { goal = null; label(); }, 1400);
+}
+const move = d => go((goal ?? near(stops, scrollY)) + d);
+["wheel", "touchstart"].forEach(n => addEventListener(n, () => { goal = null; }, {passive: true}));
+addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return; const ctl = e.target.closest && e.target.closest("button,summary,a");
+  if (["ArrowRight", "ArrowDown", "PageDown"].includes(e.key) || (e.key === " " && !e.shiftKey && !ctl)) { e.preventDefault(); move(1); }
+  else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key) || (e.key === " " && e.shiftKey && !ctl)) { e.preventDefault(); move(-1); }
+  else if (e.key === "Home") { e.preventDefault(); go(0); } else if (e.key === "End") { e.preventDefault(); go(stops.length - 1); }
+});
+$("prev").onclick = () => move(-1); $("next").onclick = () => move(1);
+if (!document.documentElement.requestFullscreen) $("fs").hidden = true;
+$("fs").onclick = () => { const at = near(stops, scrollY); (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).then(() => setTimeout(() => go(at), 350)).catch(() => { $("fs").hidden = true; }); };
+let rs; const stageWatch = new ResizeObserver(() => { clearTimeout(rs); rs = setTimeout(() => show(cur < 0 ? 0 : cur, true), 120); }); stageWatch.observe(stage);
+show(0); onScroll(); if (document.fonts) document.fonts.ready.then(() => show(cur, true));
+}
+</script>
+</body>
+</html>

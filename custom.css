@@ -1,0 +1,122 @@
+/* Eliana's custom layer on top of Massively — Howard blue, red and white */
+:root { --navy:#003a63; --red:#e51937; --ink:#1e252d; --cream:#faf7f2; }
+
+/* Background: navy-tinted instead of the stock photo */
+#wrapper > .bg {
+	background-image: url("../../images/overlay.png"),
+		linear-gradient(180deg, rgba(0,30,60,0.55), rgba(0,30,60,0.35) 35%, rgba(0,30,60,0.85) 75%, rgba(10,20,40,0.97)),
+		url("../../images/portfolio/founders-library.jpg") !important;
+	background-size: auto, 100% 100%, cover !important;
+	background-position: center, center, center 20% !important;
+}
+#intro h1, #intro p { text-shadow: 0 2px 12px rgba(0,0,0,0.45); }
+
+/* Intro */
+#intro h1 { letter-spacing: 0.04em; }
+#intro .tagline { font-family: "Merriweather", Georgia, serif; font-style: italic; text-transform: none;
+	letter-spacing: 0; font-size: 1.05rem; color: #fff; opacity: 0.9; margin-top: -0.5rem; }
+#intro .tagline em { color: #ffd2d9; }
+
+/* Accent colour: swap the template's cyan for Howard red */
+a:hover, #nav ul.links li a:hover { color: var(--red) !important; }
+input[type="submit"]:hover, .button:hover { box-shadow: inset 0 0 0 2px var(--red) !important; color: var(--red) !important; }
+#nav ul.links li.active { background-color: var(--red) !important; }
+#nav ul.links li.active a { color: #fff !important; }
+#main > .post.featured header.major h2::after, .section-rule {
+	content: ""; display: block; width: 3.5rem; height: 4px; margin: 1rem auto 0; background: var(--red); }
+
+/* Headshot */
+#about .image.left img { border-radius: 6px; box-shadow: 10px 10px 0 var(--navy); }
+#about .image.left { margin-right: 2.5rem; }
+#about .facts { text-align: left; list-style: none; padding: 0; border-left: 4px solid var(--red); padding-left: 1rem; }
+#about .facts li { padding-left: 0; margin-bottom: 0.25rem; }
+
+/* Skill and tool chips */
+.chips { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips li { padding: 0.1rem 0.75rem; border: 2px solid var(--navy); border-radius: 999px; color: var(--navy);
+	font-family: "Source Sans Pro", Helvetica, sans-serif; font-size: 0.72rem; font-weight: 900;
+	letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.8; }
+.posts .chips { justify-content: center; }
+.posts .chips li { border-color: #c8cfd6; color: #5a6672; }
+
+/* Project cards */
+#main > .posts article { border-top: 6px solid var(--navy); }
+#main > .posts article:nth-child(even) { border-top-color: var(--red); }
+#main > .posts ul.actions { flex-wrap: wrap; justify-content: center; gap: 0.5em; margin-left: 0; }
+#main > .posts ul.actions li { padding-left: 0; }
+
+/* Contact strip replaces the template form */
+#footer .contact-lead { font-family: "Merriweather", Georgia, serif; font-size: 1.1rem; }
+
+#main > .posts header > .date { color: var(--red); }
+#footer .button.primary { background-color: var(--navy) !important; color: #fff !important; box-shadow: none !important; }
+#footer .button.primary:hover { background-color: var(--red) !important; }
+
+/* Intro résumé button */
+#intro .intro-resume { box-shadow: inset 0 0 0 2px #fff; color: #fff !important; }
+#intro .intro-resume:hover { background: var(--red); box-shadow: none !important; color: #fff !important; }
+
+/* Research */
+#research, #experience { text-align: left; }
+#research header.major h2::after, #experience header.major h2::after {
+	content: ""; display: block; width: 3.5rem; height: 4px; margin: 1rem auto 0; background: var(--red); }
+#research .research-lead { font-family: "Merriweather", Georgia, serif; font-size: 1.35rem; line-height: 1.8;
+	max-width: 40rem; margin: 0 auto; text-align: center; color: var(--ink); }
+#research strong { color: var(--navy); box-shadow: inset 0 -0.4em 0 rgba(229,25,55,0.18); }
+
+/* Experience */
+.exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+@media screen and (max-width: 980px) { .exp-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
+.exp-grid h3 { border-bottom: 3px solid var(--navy); padding-bottom: 0.4rem; }
+.exp-grid h3 .years { float: right; font-weight: 400; color: #7a8591; letter-spacing: 0.05em; }
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li { position: relative; padding: 0 0 0.85rem 1.5rem; line-height: 1.6; }
+.timeline li::before { content: ""; position: absolute; left: 0.15rem; top: 0.55em; width: 0.6rem; height: 0.6rem;
+	border-radius: 50%; background: var(--red); }
+.timeline li::after { content: ""; position: absolute; left: 0.4rem; top: 1.3em; bottom: -0.2em; width: 2px; background: #dde2e7; }
+.timeline li:last-child::after { display: none; }
+.stats { list-style: none; padding: 0; display: flex; gap: 1rem; margin-bottom: 1.25rem; }
+.stats li { flex: 1; padding: 0.75rem 1rem; background: var(--navy); color: #fff; border-radius: 4px; }
+.stats .num { display: block; font-family: "Source Sans Pro", Helvetica, sans-serif; font-weight: 900; font-size: 1.8rem; line-height: 1.1; }
+.stats .lbl { font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.85; }
+
+/* Card hover lift */
+#main > .posts article { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+#main > .posts article:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,30,60,0.12); }
+
+/* Award */
+#about .award { text-align: left; padding: 0.9rem 1.1rem; background: #fdf1f3; border-left: 4px solid var(--red); }
+#about .award-badge { display: inline-block; padding: 0 0.6rem; margin-right: 0.4rem; background: var(--red); color: #fff;
+	font-family: "Source Sans Pro", Helvetica, sans-serif; font-weight: 900; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 3px; }
+
+/* Featured data viz */
+#research .feature { text-align: center; }
+#research .feature header.major > .date { color: var(--red); }
+#research .feature header.major p { font-family: "Merriweather", Georgia, serif; font-style: italic; }
+#research .feature .image.main img { box-shadow: 0 18px 40px rgba(0,30,60,0.18); }
+#research .feature > p { max-width: 40rem; margin-left: auto; margin-right: auto; }
+#research .feature .stats { max-width: 40rem; margin: 0 auto 2rem; text-align: left; }
+@media screen and (max-width: 736px) { .stats { flex-direction: column; } }
+#research .feature header.major > .date:before, #research .feature header.major > .date:after { display: none !important; }
+#research .feature header.major > .date { display: block; line-height: 1.6; }
+
+/* Section headings for Data Science / Digital Humanities */
+#main > .post.section-head { padding-bottom: 0; border-bottom: 0; }
+#main > .post.section-head header.major { margin-bottom: 0; }
+#main > .post.section-head h2::after { content: ""; display: block; width: 3.5rem; height: 4px; margin: 1rem auto 0; background: var(--red); }
+#main > .post.section-head header.major p { font-family: "Merriweather", Georgia, serif; font-style: italic; text-transform: none; letter-spacing: 0; margin-top: 1rem; }
+
+/* Research feature: Who Holds the Pen? */
+#research .feature { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: center; margin-top: 3rem;
+	padding: 2rem; background: #0b1c33; color: #dfe6ee; border-radius: 6px; text-align: left; }
+#research .feature-img img { width: 100%; display: block; border-radius: 4px; box-shadow: 0 14px 32px rgba(0,0,0,0.35); }
+#research .feature .kicker { color: #ff6b81; font-family: "Source Sans Pro", Helvetica, sans-serif; font-weight: 900; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+#research .feature h3 { margin: 0.4rem 0 0.2rem; font-size: 1.6rem; }
+#research .feature h3 a { color: #fff; border: 0; }
+#research .feature .feature-sub { font-family: "Merriweather", Georgia, serif; font-style: italic; color: #9fb3c8; margin-bottom: 1rem; }
+#research .feature p { color: #dfe6ee; }
+#research .feature .stats li { background: rgba(255,255,255,0.08); }
+#research .feature .stats .num { font-size: 1.35rem; }
+#research .feature .button.primary { background: var(--red) !important; color: #fff !important; box-shadow: none !important; }
+#research .feature .button.primary:hover { background: #fff !important; color: var(--navy) !important; }
+@media screen and (max-width: 980px) { #research .feature { grid-template-columns: 1fr; padding: 1.5rem; } }
